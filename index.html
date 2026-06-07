@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>WanderLuxe | Home – Luxury Travel Experiences</title>
+  <!-- Bootstrap 5 + Icons + Google Fonts -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #fefefe; color: #1e2a3e; scroll-behavior: smooth; }
+    h1, h2, h3, .brand-font { font-family: 'Playfair Display', serif; }
+    
+    /* Navbar */
+    .navbar { background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); box-shadow: 0 4px 20px rgba(0,0,0,0.03); padding: 0.8rem 0; transition: all 0.3s; }
+    .navbar-brand { font-size: 1.8rem; font-weight: 700; letter-spacing: -0.5px; color: #0b3b3f !important; }
+    .navbar-brand i { color: #2c7a6e; margin-right: 6px; }
+    .nav-link { font-weight: 500; color: #2c3e3f !important; margin: 0 0.2rem; transition: 0.2s; }
+    .nav-link:hover, .nav-link.active { color: #1b8c6e !important; transform: translateY(-1px); }
+    
+    /* Hero Carousel */
+    .hero-carousel .carousel-item { height: 88vh; min-height: 500px; background-size: cover; background-position: center; }
+    .hero-carousel .carousel-item::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(135deg, rgba(0,0,0,0.5), rgba(0,0,0,0.3)); z-index: 1; }
+    .hero-carousel .carousel-caption { z-index: 2; bottom: 25%; text-shadow: 0 2px 15px rgba(0,0,0,0.4); }
+    .hero-carousel .carousel-caption h1 { font-size: 4rem; font-weight: 700; letter-spacing: -1px; }
+    .hero-carousel .btn-explore { background: #ff8c5a; border: none; padding: 12px 32px; font-weight: 600; border-radius: 40px; transition: 0.2s; color: white; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+    .hero-carousel .btn-explore:hover { background: #e56a3e; transform: scale(1.02); }
+    
+    /* Section titles */
+    .section-title { font-size: 2.5rem; font-weight: 700; position: relative; display: inline-block; margin-bottom: 1.2rem; }
+    .section-title:after { content: ''; position: absolute; bottom: -12px; left: 0; width: 70px; height: 4px; background: #2c7a6e; border-radius: 4px; }
+    
+    /* Destination Cards (same as before) */
+    .destination-card .card { border: none; border-radius: 24px; overflow: hidden; transition: 0.25s; box-shadow: 0 12px 28px rgba(0,0,0,0.05); height: 100%; }
+    .destination-card .card:hover { transform: translateY(-8px); box-shadow: 0 25px 35px -12px rgba(0,0,0,0.2); }
+    .card-img-top { height: 240px; object-fit: cover; transition: transform 0.4s; }
+    .destination-card .card:hover .card-img-top { transform: scale(1.02); }
+    .price { font-weight: 800; font-size: 1.3rem; color: #1e5f5b; }
+    .btn-outline-detail { border: 1.5px solid #2c7a6e; color: #2c7a6e; border-radius: 40px; padding: 6px 18px; font-weight: 500; transition: 0.2s; }
+    .btn-outline-detail:hover { background: #2c7a6e; color: white; }
+    
+    /* News Cards */
+    .news-card .card { border: none; border-radius: 20px; transition: 0.2s; box-shadow: 0 8px 20px rgba(0,0,0,0.04); }
+    .news-card .card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.08); }
+    .news-img { height: 180px; object-fit: cover; border-radius: 20px 20px 0 0; }
+    
+    /* Testimonials */
+    .testimonial-card { background: white; border-radius: 28px; padding: 2rem; box-shadow: 0 15px 35px rgba(0,0,0,0.05); transition: 0.2s; height: 100%; }
+    .testimonial-card:hover { transform: translateY(-5px); }
+    .testimonial-avatar { width: 70px; height: 70px; border-radius: 50%; object-fit: cover; border: 3px solid #2c7a6e; }
+    .star-rating i { color: #ffb347; font-size: 0.9rem; }
+    
+    /* Discount Carousel */
+    .discount-carousel .carousel-inner { padding: 1rem; }
+    .discount-card { background: linear-gradient(135deg, #fff5eb, #ffe8d9); border-radius: 28px; padding: 1.5rem; transition: 0.2s; border: 1px solid #ffdec2; }
+    .discount-badge { background: #e56a3e; color: white; padding: 5px 12px; border-radius: 40px; font-size: 0.8rem; font-weight: 700; display: inline-block; }
+    .old-price { text-decoration: line-through; color: #8a9b9b; font-size: 1rem; margin-right: 10px; }
+    .discount-price { font-size: 1.8rem; font-weight: 800; color: #e56a3e; }
+    
+    /* Footer */
+    .footer { background: #0f2a2a; color: #d1e2e0; padding: 2.5rem 0 1.5rem; margin-top: 4rem; }
+    .footer a { color: #bdd9d5; text-decoration: none; transition: 0.2s; }
+    .footer a:hover { color: white; text-decoration: underline; }
+    .social-icons i { font-size: 1.5rem; margin: 0 12px; transition: 0.2s; cursor: pointer; }
+    .social-icons i:hover { color: #ffb347; transform: translateY(-3px); }
+    
+    /* Back to Top */
+    #backToTop { position: fixed; bottom: 30px; right: 30px; background: #2c7a6e; color: white; width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 999; transition: 0.2s; opacity: 0; visibility: hidden; border: none; }
+    #backToTop.show { opacity: 1; visibility: visible; }
+    #backToTop:hover { background: #e56a3e; transform: scale(1.05); }
+    
+    @media (max-width: 768px) {
+      .hero-carousel .carousel-caption h1 { font-size: 2rem; }
+      .section-title { font-size: 2rem; }
+      .discount-price { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><i class="bi bi-compass-fill"></i> WanderLuxe</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="destinations.html">Destinations</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO CAROUSEL (Professional Slider) -->
+<div id="heroCarousel" class="carousel slide hero-carousel" data-bs-ride="carousel">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+  </div>
+  <div class="carousel-inner">
+    <div class="carousel-item active" style="background-image: linear-gradient(135deg, rgba(0,0,0,0.5), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1600&h=900&fit=crop');">
+      <div class="carousel-caption text-start">
+        <h1>Your journey <br> begins here</h1>
+        <p class="lead">Discover breathtaking escapes, vibrant cultures, and unforgettable memories.</p>
+        <a href="destinations.html" class="btn btn-explore">Explore Destinations <i class="bi bi-arrow-right-short"></i></a>
+      </div>
+    </div>
+    <div class="carousel-item" style="background-image: linear-gradient(135deg, rgba(0,0,0,0.5), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&h=900&fit=crop');">
+      <div class="carousel-caption">
+        <h1>Mountain <br> Majesty</h1>
+        <p class="lead">Experience the thrill of the Alps and the Rockies.</p>
+        <a href="destinations.html" class="btn btn-explore">Explore Mountains <i class="bi bi-arrow-right-short"></i></a>
+      </div>
+    </div>
+    <div class="carousel-item" style="background-image: linear-gradient(135deg, rgba(0,0,0,0.5), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1600&h=900&fit=crop');">
+      <div class="carousel-caption text-end">
+        <h1>Tropical <br> Paradise</h1>
+        <p class="lead">Sun, sand, and serenity in Bali & Maldives.</p>
+        <a href="destinations.html" class="btn btn-explore">Beach Getaways <i class="bi bi-arrow-right-short"></i></a>
+      </div>
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+<!-- Featured Escapes Section (3 cards) -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center">
+      <h2 class="section-title">Featured escapes</h2>
+      <p class="text-muted mt-3">Handpicked for your next adventure</p>
+    </div>
+    <div class="row g-4 mt-2">
+      <!-- Bali -->
+      <div class="col-lg-4 col-md-6 destination-card">
+        <div class="card h-100">
+          <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&h=400&fit=crop" class="card-img-top" alt="Bali">
+          <div class="card-body">
+            <div class="d-flex justify-content-between"><h5 class="card-title fw-bold">Bali, Indonesia</h5><span class="badge bg-success bg-opacity-25 text-success rounded-pill">Beach</span></div>
+            <p class="card-text text-muted small">Lush jungles, spiritual temples, world-class surfing.</p>
+            <div class="rating mb-2"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i> <span class="small">4.8</span></div>
+            <div class="d-flex justify-content-between"><span class="price">$899</span><a href="destinations.html" class="btn btn-outline-detail">View Details</a></div>
+          </div>
+        </div>
+      </div>
+      <!-- Paris -->
+      <div class="col-lg-4 col-md-6 destination-card">
+        <div class="card h-100">
+          <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&h=400&fit=crop" class="card-img-top" alt="Paris">
+          <div class="card-body">
+            <div class="d-flex justify-content-between"><h5 class="card-title fw-bold">Paris, France</h5><span class="badge bg-primary bg-opacity-25 text-primary rounded-pill">City</span></div>
+            <p class="card-text text-muted small">Romance, art, cafés, and iconic monuments.</p>
+            <div class="rating mb-2"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i> <span class="small">4.7</span></div>
+            <div class="d-flex justify-content-between"><span class="price">$1,250</span><a href="destinations.html" class="btn btn-outline-detail">View Details</a></div>
+          </div>
+        </div>
+      </div>
+      <!-- Swiss Alps -->
+      <div class="col-lg-4 col-md-6 destination-card">
+        <div class="card h-100">
+          <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=600&h=400&fit=crop" class="card-img-top" alt="Swiss Alps">
+          <div class="card-body">
+            <div class="d-flex justify-content-between"><h5 class="card-title fw-bold">Swiss Alps</h5><span class="badge bg-info bg-opacity-25 text-dark rounded-pill">Mountain</span></div>
+            <p class="card-text text-muted small">Snow-capped peaks, scenic trails & cozy chalets.</p>
+            <div class="rating mb-2"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i> <span class="small">4.9</span></div>
+            <div class="d-flex justify-content-between"><span class="price">$1,420</span><a href="destinations.html" class="btn btn-outline-detail">View Details</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRAVEL NEWS SECTION (achi news ka section) -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="section-title">Travel News & Updates</h2>
+      <p class="text-muted">Stay inspired with the latest from the world of wanderlust</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 news-card">
+        <div class="card h-100">
+          <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=600&h=400&fit=crop" class="news-img card-img-top" alt="News">
+          <div class="card-body">
+            <span class="badge bg-warning text-dark mb-2">Trending</span>
+            <h5 class="card-title fw-bold">Top 10 Hidden Gems for 2026</h5>
+            <p class="card-text text-muted small">Off-the-beaten-path destinations that will amaze you.</p>
+            <a href="#" class="text-decoration-none text-success fw-semibold">Read more →</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 news-card">
+        <div class="card h-100">
+          <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&h=400&fit=crop" class="news-img card-img-top" alt="News">
+          <div class="card-body">
+            <span class="badge bg-info text-dark mb-2">Sustainable travel</span>
+            <h5 class="card-title fw-bold">Eco-Tourism on the Rise</h5>
+            <p class="card-text text-muted small">How travellers are choosing greener options.</p>
+            <a href="#" class="text-decoration-none text-success fw-semibold">Read more →</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 news-card">
+        <div class="card h-100">
+          <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=600&h=400&fit=crop" class="news-img card-img-top" alt="News">
+          <div class="card-body">
+            <span class="badge bg-danger text-white mb-2">New routes</span>
+            <h5 class="card-title fw-bold">Direct Flights to Maldives</h5>
+            <p class="card-text text-muted small">New airline connections make paradise closer.</p>
+            <a href="#" class="text-decoration-none text-success fw-semibold">Read more →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOMER REVIEWS SECTION (random logos/avatars with reviews) -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="section-title">What Our Travelers Say</h2>
+      <p class="text-muted">Real stories from real adventurers</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="testimonial-card text-center">
+          <img src="https://randomuser.me/api/portraits/women/68.jpg" class="testimonial-avatar mb-3" alt="Avatar">
+          <div class="star-rating mb-2"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p class="fst-italic">"WanderLuxe curated the most amazing trip to Bali. Every detail was perfect – from the villa to the private tours. Can't wait to book again!"</p>
+          <h6 class="fw-bold mb-0">— Sarah Mitchell</h6>
+          <small class="text-muted">Traveled to Bali</small>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="testimonial-card text-center">
+          <img src="https://randomuser.me/api/portraits/men/32.jpg" class="testimonial-avatar mb-3" alt="Avatar">
+          <div class="star-rating mb-2"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></div>
+          <p class="fst-italic">"Swiss Alps exceeded expectations. The guides were knowledgeable and the views were breathtaking. Highly recommend their mountain packages."</p>
+          <h6 class="fw-bold mb-0">— David Chen</h6>
+          <small class="text-muted">Traveled to Swiss Alps</small>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="testimonial-card text-center">
+          <img src="https://randomuser.me/api/portraits/women/45.jpg" class="testimonial-avatar mb-3" alt="Avatar">
+          <div class="star-rating mb-2"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p class="fst-italic">"From Tokyo to Kyoto, every moment was magical. The local experiences they arranged made us feel like insiders. Absolutely 5 stars!"</p>
+          <h6 class="fw-bold mb-0">— Elena Rodriguez</h6>
+          <small class="text-muted">Traveled to Japan</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DISCOUNT PACKAGES CAROUSEL -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-4">
+      <h2 class="section-title">🔥 Limited Time Offers</h2>
+      <p class="text-muted">Grab these exclusive discounts before they're gone</p>
+    </div>
+    <div id="discountCarousel" class="carousel slide discount-carousel" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="discount-card text-center">
+                <span class="discount-badge"><i class="bi bi-fire"></i> 30% OFF</span>
+                <h4 class="mt-3 fw-bold">Maldives Escape</h4>
+                <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=400&h=250&fit=crop" class="img-fluid rounded-3 my-3" alt="Maldives">
+                <p class="text-muted">7 nights overwater villa + flights</p>
+                <div><span class="old-price">$2,890</span> <span class="discount-price">$2,023</span></div>
+                <a href="#" class="btn btn-outline-detail mt-3">Claim Deal →</a>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="discount-card text-center">
+                <span class="discount-badge"><i class="bi bi-fire"></i> 25% OFF</span>
+                <h4 class="mt-3 fw-bold">Paris & Swiss Combo</h4>
+                <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=400&h=250&fit=crop" class="img-fluid rounded-3 my-3" alt="Paris">
+                <p class="text-muted">10 days Paris + Swiss Alps train tour</p>
+                <div><span class="old-price">$3,200</span> <span class="discount-price">$2,400</span></div>
+                <a href="#" class="btn btn-outline-detail mt-3">Claim Deal →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="discount-card text-center">
+                <span class="discount-badge"><i class="bi bi-fire"></i> 20% OFF</span>
+                <h4 class="mt-3 fw-bold">Bali Adventure</h4>
+                <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=400&h=250&fit=crop" class="img-fluid rounded-3 my-3" alt="Bali">
+                <p class="text-muted">6 days luxury retreat + spa package</p>
+                <div><span class="old-price">$1,499</span> <span class="discount-price">$1,199</span></div>
+                <a href="#" class="btn btn-outline-detail mt-3">Claim Deal →</a>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="discount-card text-center">
+                <span class="discount-badge"><i class="bi bi-fire"></i> 15% OFF</span>
+                <h4 class="mt-3 fw-bold">Rocky Mountains Trek</h4>
+                <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=250&fit=crop" class="img-fluid rounded-3 my-3" alt="Rockies">
+                <p class="text-muted">5 days guided hiking & camping</p>
+                <div><span class="old-price">$1,280</span> <span class="discount-price">$1,088</span></div>
+                <a href="#" class="btn btn-outline-detail mt-3">Claim Deal →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#discountCarousel" data-bs-slide="prev" style="width: 5%; background: none; opacity: 0.7;">
+        <span class="carousel-control-prev-icon bg-dark rounded-circle p-2"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#discountCarousel" data-bs-slide="next" style="width: 5%; background: none; opacity: 0.7;">
+        <span class="carousel-control-next-icon bg-dark rounded-circle p-2"></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4 mb-3"><h5 class="fw-bold text-white"><i class="bi bi-compass-fill"></i> WanderLuxe</h5><p class="small">Inspiring travel beyond boundaries. Curated experiences, authentic moments.</p></div>
+      <div class="col-md-4 mb-3"><h6 class="fw-semibold">Quick Links</h6><ul class="list-unstyled"><li><a href="index.html">Home</a></li><li><a href="destinations.html">Destinations</a></li><li><a href="contact.html">Contact</a></li><li><a href="about.html">About</a></li></ul></div>
+      <div class="col-md-4 mb-3"><h6 class="fw-semibold">Follow the journey</h6><div class="social-icons"><i class="bi bi-instagram"></i><i class="bi bi-facebook"></i><i class="bi bi-twitter-x"></i><i class="bi bi-youtube"></i></div><p class="mt-3 small">&copy; <span id="currentYear"></span> WanderLuxe — All dreams have wings.</p></div>
+    </div>
+  </div>
+</footer>
+
+<div id="backToTop"><i class="bi bi-arrow-up-short fs-4"></i></div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  $(document).ready(function(){
+    // Back to top
+    $(window).scroll(function(){ if($(this).scrollTop()>300) $('#backToTop').addClass('show'); else $('#backToTop').removeClass('show'); });
+    $('#backToTop').click(function(){ $('html,body').animate({scrollTop:0},'smooth'); });
+    $('#currentYear').text(new Date().getFullYear());
+    
+    // Smooth scroll for any internal anchor (if any)
+    $('a[href^="#"]').on('click', function(e){ if(this.hash!==""){ e.preventDefault(); let hash=this.hash; $('html,body').animate({scrollTop:$(hash).offset().top-70},800); } });
+    
+    // Optional: Carousel auto-play is already set with data-bs-ride
+  });
+</script>
+</body>
+</html>
